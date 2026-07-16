@@ -1,0 +1,125 @@
+{
+  "format_version": "asduo.community-pack.v1",
+  "pack_id": "rocket-forces",
+  "version": "1.0.0",
+  "title": { "nb": "Rakettkrefter", "en": "Rocket forces" },
+  "description": { "nb": "Bruk små måledata til å skille skyvekraft, netto kraft og akselerasjon.", "en": "Use small measurement data to distinguish thrust, net force, and acceleration." },
+  "contributor": {
+    "id": "asduo-example-author",
+    "display_name": "AsDuo example team",
+    "profile_url": "https://github.com/agentica-dev",
+    "author_run_ref": "example-author-run-1"
+  },
+  "audience": { "age_min": 11, "age_max": 14, "stages": ["physics-bridge-ages-12-15"] },
+  "languages": { "instructional": ["nb", "en"], "target": ["nb", "en"] },
+  "prerequisites": [],
+  "outcomes": [
+    {
+      "id": "net-force-reasoning",
+      "description": { "nb": "Eleven skiller skyvekraft fra netto kraft i en avgrenset modell.", "en": "The learner distinguishes thrust from net force in a bounded model." },
+      "transfer_goal": { "nb": "Forklar hvilke motkrefter som må med før en måling brukes som flymodell.", "en": "Explain which opposing forces are needed before treating a measurement as a flight model." }
+    }
+  ],
+  "why_asduo": {
+    "library_benefit": { "nb": "Gir yngre elever en etterprøvbar bro fra rakettinteresse til kraftmodeller uten å late som datasettet er en full flysimulator.", "en": "Gives younger learners a verifiable bridge from rocket curiosity to force models without pretending the dataset is a full flight simulator." },
+    "distinct_from": []
+  },
+  "curriculum_refs": [
+    {
+      "id": "udir-nat01-04-energy-forces",
+      "url": "https://www.udir.no/lk20/nat01-04/kompetansemaal-og-vurdering/kv78",
+      "summary": { "nb": "Relevant naturfaglig arbeid med energi, krefter og modeller etter 10. trinn.", "en": "Relevant science work with energy, forces, and models after grade 10." }
+    }
+  ],
+  "sources": [
+    {
+      "id": "authored-force-observations",
+      "url": "https://github.com/agentica-dev/asduo-community-packs/blob/main/packs/rocket-forces/data/force-observations.json",
+      "creator": "AsDuo example team",
+      "license_spdx": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved_at": "2026-07-16",
+      "sha256": "b83d4e887fc09a17b0c8189acddd0d72822a4a7c210e7294126f9808f87b8c48",
+      "commercial_use": true,
+      "attribution": "Small authored demonstration values; not authentic NASA data and not a flight model.",
+      "local_file": "data/force-observations.json"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/force-observations.json",
+      "size": 296,
+      "sha256": "b83d4e887fc09a17b0c8189acddd0d72822a4a7c210e7294126f9808f87b8c48",
+      "media_type": "application/json",
+      "role": "activity_data"
+    }
+  ],
+  "activities": [
+    {
+      "id": "thrust-versus-net-force",
+      "type": "concept_check",
+      "title": { "nb": "Er skyvekraft det samme som netto kraft?", "en": "Is thrust the same as net force?" },
+      "prompt": { "nb": "En motor gir 20 N skyvekraft. Hvilken påstand er tryggest når luftmotstand og tyngde ikke er oppgitt?", "en": "An engine produces 20 N of thrust. Which claim is safest when drag and gravity are not given?" },
+      "skill_refs": ["physics.mechanics.force_models"],
+      "outcome_refs": ["net-force-reasoning"],
+      "source_refs": ["authored-force-observations"],
+      "file_refs": ["data/force-observations.json"],
+      "misconceptions": [
+        {
+          "code": "thrust-equals-net-force",
+          "feedback": { "nb": "Skyvekraft er én kraft, mens netto kraft er summen av alle kreftene med retning.", "en": "Thrust is one force, while net force is the directional sum of all forces." },
+          "repair": { "nb": "Tegn først en pil for hver kjent kraft og marker hvilke krefter som mangler.", "en": "First draw one arrow for every known force and mark which forces are missing." }
+        }
+      ],
+      "hints": [
+        { "nb": "Spør om 20 N beskriver motoren eller summen av alle kreftene.", "en": "Ask whether 20 N describes the engine or the sum of every force." }
+      ],
+      "interaction": {
+        "kind": "choice",
+        "options": [
+          { "id": "need-more-forces", "label": { "nb": "Vi trenger flere krefter før netto kraft kan bestemmes.", "en": "We need the other forces before net force can be determined." } },
+          { "id": "net-force-is-twenty", "label": { "nb": "Netto kraft er alltid 20 N.", "en": "Net force is always 20 N." } },
+          { "id": "acceleration-is-twenty", "label": { "nb": "Akselerasjonen er alltid 20 m/s².", "en": "Acceleration is always 20 m/s²." } }
+        ],
+        "min_selections": 1,
+        "max_selections": 1
+      },
+      "answer_authority": {
+        "kind": "deterministic",
+        "validator": "choice_exact",
+        "version": "1.0.0",
+        "expected_json": "{\"selections\":[\"need-more-forces\"]}"
+      },
+      "accessibility": {
+        "keyboard": true,
+        "touch": true,
+        "screen_reader": true,
+        "reduced_motion": true,
+        "color_safe": true,
+        "mute": true,
+        "semantic_alternative": { "nb": "Velg én tekstpåstand; ingen visuell animasjon er nødvendig.", "en": "Choose one text statement; no visual animation is required." }
+      },
+      "fixtures": {
+        "positive": [
+          { "id": "correct-net-force-caution", "response_json": "{\"selections\":[\"need-more-forces\"]}", "expected": { "accepted": true, "code": "correct" } }
+        ],
+        "negative": [
+          { "id": "confuses-thrust-and-net", "response_json": "{\"selections\":[\"net-force-is-twenty\"]}", "expected": { "accepted": false, "code": "selection_mismatch" } }
+        ]
+      },
+      "preview_cases": [
+        { "id": "narrow-keyboard", "viewport": "narrow", "input_mode": "keyboard", "reduced_motion": true },
+        { "id": "narrow-touch", "viewport": "narrow", "input_mode": "touch", "reduced_motion": false },
+        { "id": "wide-screen-reader", "viewport": "wide", "input_mode": "screen_reader", "reduced_motion": true }
+      ]
+    }
+  ],
+  "corrections": [],
+  "attestations": {
+    "ownership": true,
+    "child_safety": true,
+    "no_personal_data": true,
+    "no_arbitrary_code_or_network": true,
+    "license_accuracy": true
+  }
+}

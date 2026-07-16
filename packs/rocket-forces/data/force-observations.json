@@ -1,0 +1,8 @@
+{
+  "license": "CC0-1.0",
+  "measurements": [
+    { "thrust_newtons": 20, "mass_kilograms": 5, "acceleration_m_per_s2": 4 },
+    { "thrust_newtons": 30, "mass_kilograms": 10, "acceleration_m_per_s2": 3 }
+  ],
+  "note": "Small authored values for reasoning about net force; not a flight model."
+}

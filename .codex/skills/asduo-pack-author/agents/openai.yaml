@@ -1,0 +1,4 @@
+interface:
+  display_name: "AsDuo Pack Author"
+  short_description: "Build safe interactive community learning packs"
+  default_prompt: "Use $asduo-pack-author to author and validate an AsDuo community pack without claiming review authority."

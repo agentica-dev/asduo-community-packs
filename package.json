@@ -1,0 +1,10 @@
+{
+  "name": "asduo-community-packs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node cli/asduo-pack.mjs validate-all packs",
+    "preview": "node cli/asduo-pack.mjs preview packs/rocket-forces"
+  }
+}
