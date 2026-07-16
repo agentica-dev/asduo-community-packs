@@ -7,7 +7,7 @@ const canonical = (value) => value === null || typeof value !== "object" ? JSON.
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const dangerousKeys = new Set(["route", "routes", "dependencies", "scripts", "build_hook", "network", "reviewer", "approval", "approved", "xp", "mastery", "credential", "feature_flag", "release_state", "canonical_skill"]);
 const executable = /\.(js|mjs|cjs|ts|tsx|jsx|py|rb|php|sh|bash|zsh|ps1|wasm|exe|dll|dylib|so|class|jar)$/i;
-const activeOrPersonal = /(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|<script\b|<iframe\b|\bon\w+\s*=|(?:fetch|XMLHttpRequest|WebSocket)\s*\(|https?:\/\/[^\s"']+)/i;
+const activeOrPersonal = /(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b(?:\+47|0047)[\s-]*(?:\d[\s-]*){8}\b|\b(?:personnummer|social security number|home address)\b|<script\b|<iframe\b|\bon\w+\s*=|(?:fetch|XMLHttpRequest|WebSocket)\s*\()/i;
 const textMedia = /^(text\/|application\/(json|xml|yaml|ld\+json))/i;
 const inspectKeys = (value, at = "root", issues = []) => { if (!value || typeof value !== "object") return issues; for (const [key, item] of Object.entries(value)) { if (dangerousKeys.has(key.toLowerCase())) issues.push(`authority:${at}.${key}`); inspectKeys(item, `${at}.${key}`, issues); } return issues; };
 const safePath = (value) => typeof value === "string" && value.length > 0 && !value.includes("\\") && !value.includes("\0") && !path.isAbsolute(value) && path.posix.normalize(value) === value && !value.split("/").some((part) => !part || part === "." || part === ".." || part.startsWith(".")) && !/\.(zip|tar|tgz|gz|7z|rar)$/i.test(value);
